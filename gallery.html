@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery - Spice and Dine by Solo</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+      .gallery-header {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+      .filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 3rem;
+        background-color: var(--color-bg-light);
+        padding: 0.5rem;
+        border-radius: var(--border-radius-full);
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .filter-tab {
+        padding: 0.5rem 1.5rem;
+        border-radius: var(--border-radius-full);
+        font-weight: 500;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        color: var(--text-muted);
+      }
+      .filter-tab.active {
+        background-color: var(--color-primary);
+        color: white;
+      }
+      .filter-tab:hover:not(.active) {
+        background-color: rgba(6, 78, 59, 0.1);
+        color: var(--color-primary);
+      }
+      .masonry-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .grid-item {
+        border-radius: var(--border-radius-lg);
+        overflow: hidden;
+        position: relative;
+        height: 300px; /* fixed height for uniformity, though masonry implies varied. Given design, it's uniform 3x3 */
+      }
+      .grid-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-normal);
+      }
+      .grid-item:hover img {
+        transform: scale(1.05);
+      }
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0,0,0,0.3);
+        opacity: 0;
+        transition: opacity var(--transition-normal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .grid-item:hover .grid-overlay {
+        opacity: 1;
+      }
+      .cta-banner {
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+        color: white;
+        border-radius: var(--border-radius-lg);
+        padding: 4rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        margin-top: 5rem;
+        margin-bottom: 5rem;
+      }
+      @media (max-width: 991px) {
+        .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+        .cta-banner { flex-direction: column; text-align: center; padding: 3rem 2rem; }
+      }
+      @media (max-width: 576px) {
+        .masonry-grid { grid-template-columns: 1fr; }
+        .filter-tabs { flex-wrap: wrap; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo">
+          <div class="logo-icon"><i class="ph ph-chef-hat"></i></div>
+          <span>Spice and Dine by Solo</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/services.html" class="nav-link">Services</a>
+          <a href="/gallery.html" class="nav-link active">Gallery</a>
+          <a href="/#testimonials" class="nav-link">Testimonials</a>
+          <a href="/#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <a href="/#booking" class="btn btn-primary">Book Now</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+          <i class="ph ph-list"></i>
+        </button>
+      </div>
+    </nav>
+
+    <main style="padding-top: 4rem;">
+      <!-- Title Section -->
+      <section class="container animate-fade-in">
+        <div class="gallery-header">
+          <div style="display: inline-block; padding: 0.25rem 1.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-full); color: var(--color-primary); font-size: 0.875rem; font-weight: 500; margin-bottom: 1.5rem;">
+            Visual Portfolio
+          </div>
+          <h1 style="margin-bottom: 1rem;">A Taste of <span class="text-primary" style="font-style: italic;">Excellence</span></h1>
+          <p style="font-size: 1.1rem;">Explore our journey of culinary craftsmanship. From meticulously plated gourmet dishes to vibrant celebrations and the artistry in our kitchen.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-tabs">
+          <div class="filter-tab active">All</div>
+          <div class="filter-tab">Food</div>
+          <div class="filter-tab">Events</div>
+          <div class="filter-tab">Action</div>
+        </div>
+
+        <!-- 3x3 Grid -->
+        <div class="masonry-grid">
+          <!-- Row 1 -->
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Dish 1" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80" alt="Event setup" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Steak dish" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <!-- Row 2 -->
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Dining hall" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?auto=format&fit=crop&w=600&q=80" alt="Scallops" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80" alt="Pasta" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <!-- Row 3 -->
+          <div class="grid-item">
+            <div style="position: absolute; top: 1rem; left: 1rem; color: white; z-index: 10; font-weight: bold; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">FLAVOR BALANCING</div>
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Salad" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c8a9e9cb?auto=format&fit=crop&w=600&q=80" alt="Dessert" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+          <div class="grid-item">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?auto=format&fit=crop&w=600&q=80" alt="Chef Pasta" />
+            <div class="grid-overlay"><i class="ph ph-arrows-out-simple" style="color: white; font-size: 2rem;"></i></div>
+          </div>
+        </div>
+
+        <!-- Big CTA -->
+        <div class="cta-banner animate-fade-in" style="animation-delay: 0.2s;">
+          <div style="max-width: 500px;">
+            <h2 style="color: white; margin-bottom: 0.5rem; font-size: 2.5rem;">Ready to Craft Your Next Unforgettable Moment?</h2>
+            <p style="color: rgba(255,255,255,0.9); margin: 0; font-size: 1.1rem;">Whether it's an intimate dinner or a grand gala, Chef Solo brings professional culinary artistry to your table.</p>
+          </div>
+          <div class="flex gap-4" style="flex-wrap: wrap;">
+            <a href="/#booking" class="btn" style="background-color: #2563eb; color: white; border-radius: var(--border-radius-full);">Book Your Event <i class="ph ph-arrow-right"></i></a>
+            <a href="/services.html" class="btn" style="background-color: transparent; border: 2px solid white; color: white;">View Services</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 1rem;">
+              <div class="logo-icon"><i class="ph ph-chef-hat"></i></div>
+              <span>Spice and Dine by Solo</span>
+            </a>
+            <p style="font-size: 0.9rem;">Premium private chef and catering services in Nairobi. We bring the restaurant experience to your home or event.</p>
+            <div class="flex gap-2" style="margin-top: 1rem;">
+              <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+              <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+              <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+          </div>
+          
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="/" class="footer-link">Home</a>
+              <a href="/about.html" class="footer-link">About</a>
+              <a href="/services.html" class="footer-link">Services</a>
+              <a href="/gallery.html" class="footer-link">Gallery</a>
+              <a href="/#testimonials" class="footer-link">Testimonials</a>
+              <a href="/#contact" class="footer-link">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Our Services</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Event Catering</a>
+              <a href="#" class="footer-link">Private Chef Experience</a>
+              <a href="#" class="footer-link">Weekly Meal Prep</a>
+              <a href="#" class="footer-link">BBQ & Grills</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-links">
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-map-pin"></i> Nairobi, Kenya</span>
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-phone"></i> +254 700 000 000</span>
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-envelope"></i> hello@spiceanddine.com</span>
+              <a href="#" class="btn btn-outline" style="margin-top: 0.5rem; width: 100%; justify-content: center; padding: 0.5rem;">
+                <i class="ph ph-whatsapp-logo"></i> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          &copy; 2026 Spice and Dine by Solo. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

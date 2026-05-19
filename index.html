@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spice and Dine by Solo - Private Chef in Nairobi</title>
+    <!-- Phosphor Icons for elegant icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body>
+    <!-- Top Banner -->
+    <div class="hero-banner flex justify-center items-center gap-4">
+      <div class="flex items-center gap-2">
+        <img src="https://i.pravatar.cc/32?img=1" alt="Client" style="border-radius: 50%; width: 24px; height: 24px;" />
+        <img src="https://i.pravatar.cc/32?img=2" alt="Client" style="border-radius: 50%; width: 24px; height: 24px; margin-left: -12px;" />
+        <img src="https://i.pravatar.cc/32?img=3" alt="Client" style="border-radius: 50%; width: 24px; height: 24px; margin-left: -12px;" />
+        <span>Joined by <strong>200+ happy clients</strong> in Nairobi this month.</span>
+      </div>
+      <a href="#" class="btn btn-outline" style="padding: 0.25rem 1rem; font-size: 0.8rem; border-color: var(--border-color); color: var(--text-muted);">
+        <i class="ph ph-whatsapp-logo"></i> Book via WhatsApp
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo">
+          <div class="logo-icon"><i class="ph ph-chef-hat"></i></div>
+          <span>Spice and Dine by Solo</span>
+        </a>
+        
+        <div class="nav-links" id="nav-links">
+          <a href="/" class="nav-link active">Home</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/services.html" class="nav-link">Services</a>
+          <a href="/gallery.html" class="nav-link">Gallery</a>
+          <a href="#testimonials" class="nav-link">Testimonials</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        
+        <div class="nav-actions">
+          <a href="#booking" class="btn btn-primary">Book Now</a>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+          <i class="ph ph-list"></i>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Title Section -->
+      <section class="section-padding text-center container animate-fade-in">
+        <div style="display: inline-block; padding: 0.25rem 1rem; border: 1px solid var(--color-primary); border-radius: var(--border-radius-full); color: var(--color-primary); font-size: 0.875rem; font-weight: 500; margin-bottom: 1rem;">
+          Get in Touch
+        </div>
+        <h1 style="max-width: 800px; margin: 0 auto 1.5rem;">
+          Let's Craft Your <span class="text-primary" style="text-decoration: underline; text-decoration-color: var(--color-primary); text-decoration-thickness: 4px; text-underline-offset: 8px;">Perfect Menu</span>
+        </h1>
+        <p style="max-width: 600px; margin: 0 auto; font-size: 1.125rem;">
+          Whether it's an intimate private dinner or a grand corporate event, Chef Solo brings professional culinary artistry directly to your table.
+        </p>
+      </section>
+
+      <!-- Booking & Info Layout -->
+      <section class="container" style="margin-bottom: 5rem;">
+        <div class="booking-grid">
+          
+          <!-- Left: Booking Form -->
+          <div class="booking-card animate-fade-in" style="animation-delay: 0.2s;">
+            <h3 style="margin-bottom: 0.5rem;">Booking Request</h3>
+            <p style="margin-bottom: 2rem; font-size: 0.9rem;">Fill in the details below and Chef Solo will get back to you within 24 hours.</p>
+            
+            <form>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" placeholder="John Doe" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <div style="position: relative;">
+                    <i class="ph ph-phone" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="tel" class="form-input" placeholder="+254 700 000 000" style="padding-left: 2.5rem;" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Event Type</label>
+                  <select class="form-select">
+                    <option>Private Dinner</option>
+                    <option>Corporate Layout</option>
+                    <option>Wedding</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Event Date</label>
+                  <div style="position: relative;">
+                    <i class="ph ph-calendar" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="date" class="form-input" style="padding-left: 2.5rem;" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Estimated Guests</label>
+                <div style="position: relative;">
+                  <i class="ph ph-users" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                  <input type="number" class="form-input" placeholder="e.g. 20" style="padding-left: 2.5rem;" />
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Special Requests / Menu Preferences</label>
+                <textarea class="form-textarea" rows="4" placeholder="Tell us about your preferences, dietary restrictions, or specific menu ideas..."></textarea>
+              </div>
+              
+              <button type="button" class="btn btn-primary" style="width: 100%;">
+                Send Request <i class="ph ph-paper-plane-tilt"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Info Panel -->
+          <div class="info-panel flex-col gap-4 animate-fade-in" style="animation-delay: 0.4s;">
+            <!-- Image Card -->
+            <div class="chef-image-card">
+              <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chef Solo" style="width: 100%; height: 300px; object-fit: cover; border-radius: var(--border-radius-lg);" />
+              <div class="chef-image-overlay">
+                <span class="badge">Available for Bookings</span>
+                <h4 style="color: white; margin: 0.5rem 0 0.25rem;">Chef Solo</h4>
+                <p style="color: rgba(255,255,255,0.8); margin: 0; font-size: 0.875rem;">Your Private Culinary Partner</p>
+              </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="info-card">
+              <h4 style="margin-bottom: 1rem;">Location & Coverage</h4>
+              <div class="flex gap-4">
+                <div class="icon-box" style="background-color: var(--color-bg-light); color: var(--color-primary); padding: 0.75rem; border-radius: 50%; height: fit-content;">
+                  <i class="ph ph-map-pin" style="font-size: 1.5rem;"></i>
+                </div>
+                <div>
+                  <h5 style="margin-bottom: 0.25rem; font-size: 1rem;">Based in Nairobi</h5>
+                  <p style="font-size: 0.875rem; margin: 0;">Serving Nairobi CBD, Westlands, Karen, Lang'ata, and surrounding satellite towns.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Connect Stats -->
+            <div class="info-card">
+              <h4 style="margin-bottom: 0.5rem;">Connect With Us</h4>
+              <p style="font-size: 0.875rem; margin-bottom: 1rem;">Follow our culinary journey and see behind-the-scenes action on our social platforms.</p>
+              <div class="flex gap-2">
+                <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="#" class="social-icon"><i class="ph ph-x-logo"></i></a>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- Features Row -->
+      <section class="container" style="margin-bottom: 5rem;">
+        <div class="features-grid">
+          <div class="feature-card animate-fade-in" style="animation-delay: 0.2s;">
+            <i class="ph ph-fork-knife text-primary" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+            <h4>Customized Menus</h4>
+            <p style="font-size: 0.9rem;">Every event is unique. We tailor our menus to fit your specific tastes and dietary needs.</p>
+          </div>
+          <div class="feature-card animate-fade-in" style="animation-delay: 0.4s;">
+            <i class="ph ph-device-mobile text-primary" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+            <h4>Seamless Booking</h4>
+            <p style="font-size: 0.9rem;">From initial request to the final cleanup, we handle everything with professional precision.</p>
+          </div>
+          <div class="feature-card animate-fade-in" style="animation-delay: 0.6s;">
+            <i class="ph ph-map-pin-line text-primary" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+            <h4>Local Excellence</h4>
+            <p style="font-size: 0.9rem;">Proudly serving Nairobi's finest neighborhoods with fresh, locally-sourced ingredients.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 1rem;">
+              <div class="logo-icon"><i class="ph ph-chef-hat"></i></div>
+              <span>Spice and Dine by Solo</span>
+            </a>
+            <p style="font-size: 0.9rem;">Premium private chef and catering services in Nairobi. We bring the restaurant experience to your home or event.</p>
+            <div class="flex gap-2" style="margin-top: 1rem;">
+              <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+              <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+              <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+          </div>
+          
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="/" class="footer-link">Home</a>
+              <a href="/about.html" class="footer-link">About</a>
+              <a href="/services.html" class="footer-link">Services</a>
+              <a href="/gallery.html" class="footer-link">Gallery</a>
+              <a href="#testimonials" class="footer-link">Testimonials</a>
+              <a href="#contact" class="footer-link">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Our Services</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Event Catering</a>
+              <a href="#" class="footer-link">Private Chef Experience</a>
+              <a href="#" class="footer-link">Weekly Meal Prep</a>
+              <a href="#" class="footer-link">BBQ & Grills</a>
+            </div>
+          </div>
+
+          <div class="footer-col" id="contact">
+            <h4>Contact Us</h4>
+            <div class="footer-links">
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-map-pin"></i> Nairobi, Kenya</span>
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-phone"></i> +254 700 000 000</span>
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-envelope"></i> hello@spiceanddine.com</span>
+              <a href="#" class="btn btn-outline" style="margin-top: 0.5rem; width: 100%; justify-content: center; padding: 0.5rem;">
+                <i class="ph ph-whatsapp-logo"></i> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          &copy; 2026 Spice and Dine by Solo. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

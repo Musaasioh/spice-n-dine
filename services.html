@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services - Spice and Dine by Solo</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+      .services-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 4rem;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .section-title h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+      /* 3-Col Grid for Core & Specialized */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 5rem;
+      }
+      .service-card {
+        background-color: var(--color-white);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-lg);
+        overflow: hidden;
+        transition: all var(--transition-normal);
+        display: flex;
+        flex-direction: column;
+      }
+      .service-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-5px);
+      }
+      .service-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+      .service-content {
+        padding: 2rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      /* Seasonal Grid */
+      .seasonal-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 5rem;
+      }
+      .seasonal-card {
+        background-color: var(--color-bg-light);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-lg);
+        padding: 1.5rem;
+        text-align: center;
+        transition: all var(--transition-normal);
+      }
+      .seasonal-card:hover {
+        border-color: var(--color-primary);
+        box-shadow: var(--shadow-md);
+      }
+      .seasonal-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: white;
+        color: var(--color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin: 0 auto 1rem;
+        box-shadow: var(--shadow-sm);
+      }
+      
+      .cta-bar {
+        background-color: var(--color-primary);
+        color: white;
+        padding: 3rem;
+        border-radius: var(--border-radius-lg);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5rem;
+      }
+      
+      @media (max-width: 991px) {
+        .services-grid { grid-template-columns: repeat(2, 1fr); }
+        .seasonal-grid { grid-template-columns: repeat(2, 1fr); }
+        .cta-bar { flex-direction: column; text-align: center; gap: 2rem; }
+      }
+      @media (max-width: 768px) {
+        .services-grid { grid-template-columns: 1fr; }
+        .seasonal-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo">
+          <div class="logo-icon"><i class="ph ph-chef-hat"></i></div>
+          <span>Spice and Dine by Solo</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/services.html" class="nav-link active">Services</a>
+          <a href="/gallery.html" class="nav-link">Gallery</a>
+          <a href="/#testimonials" class="nav-link">Testimonials</a>
+          <a href="/#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <a href="/#booking" class="btn btn-primary">Book Now</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+          <i class="ph ph-list"></i>
+        </button>
+      </div>
+    </nav>
+
+    <main style="padding-top: 4rem;">
+      <section class="container animate-fade-in">
+        <!-- Header -->
+        <div class="services-header">
+          <div style="display: inline-block; padding: 0.25rem 1.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-full); color: var(--color-primary); font-size: 0.875rem; font-weight: 500; margin-bottom: 1.5rem; background-color: var(--color-bg-light);">
+            Our Offerings
+          </div>
+          <h1 style="margin-bottom: 1rem;">Exquisite Culinary Services <br/><span class="text-primary">Tailored to Your Taste</span></h1>
+          <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Whether it's a quiet dinner for two or a corporate gala for hundreds, Chef Solo brings professional flair and exceptional flavor to every plate.</p>
+        </div>
+
+        <!-- Signature Core Services -->
+        <div class="section-title">
+          <h3>Signature Core Services</h3>
+          <p>Our premium culinary solutions catering to private and professional clients demanding exceptional kitchen performances.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Event Catering" />
+            <div class="service-content">
+              <div class="flex items-center gap-2 text-primary" style="font-weight: 600; margin-bottom: 0.5rem; font-size: 0.875rem;">
+                <i class="ph ph-confetti"></i> Event Catering
+              </div>
+              <h4 style="margin-bottom: 0.75rem;">Grand Event Catering</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 1.5rem; flex-grow: 1;">From intimate weddings to grand corporate turnouts, we craft comprehensive menus for a lasting impression on every guest.</p>
+              <a href="/#booking" class="btn btn-primary" style="width: 100%;">Learn More &amp; Book <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </div>
+          
+          <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="Private Chef" />
+            <div class="service-content">
+              <div class="flex items-center gap-2 text-primary" style="font-weight: 600; margin-bottom: 0.5rem; font-size: 0.875rem;">
+                <i class="ph ph-user"></i> Private Chef Experience
+              </div>
+              <h4 style="margin-bottom: 0.75rem;">Exclusive Dining</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 1.5rem; flex-grow: 1;">Bring the fine-dining restaurant experience into the comfort of your home for romantic dinners, anniversaries, or small family gatherings.</p>
+              <a href="/#booking" class="btn btn-primary" style="width: 100%;">Learn More &amp; Book <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1543343516-0a2da47add61?auto=format&fit=crop&w=800&q=80" alt="Meal Prep" />
+            <div class="service-content">
+              <div class="flex items-center gap-2 text-primary" style="font-weight: 600; margin-bottom: 0.5rem; font-size: 0.875rem;">
+                <i class="ph ph-package"></i> Weekly Meal Prep
+              </div>
+              <h4 style="margin-bottom: 0.75rem;">Healthy &amp; Ready</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 1.5rem; flex-grow: 1;">Healthy, delicious, and chef-prepared meals delivered to your doorstep. Save time without compromising on nutritional quality or taste.</p>
+              <a href="/#booking" class="btn btn-primary" style="width: 100%;">Learn More &amp; Book <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialized Catering Solutions -->
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 5rem;" />
+        
+        <div class="section-title text-left" style="text-align: left;">
+          <h3>Specialized Catering Solutions</h3>
+          <p>Beyond our core offerings, we provide hand-crafted culinary themes for outdoor lovers and professional environments.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card" style="border: none; box-shadow: none; background: transparent;">
+            <div style="position: relative; border-radius: var(--border-radius-lg); overflow: hidden; height: 350px;">
+              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="BBQ" style="width:100%; height:100%; object-fit:cover;" />
+              <div style="position: absolute; top: 1rem; right: 1rem; background: white; color: var(--color-primary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="ph ph-fire"></i></div>
+            </div>
+            <div style="padding: 1.5rem 0;">
+              <h4 style="margin-bottom: 0.5rem;">BBQ &amp; Grill Masters</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 1rem;">Experience the ultimate open-flame cooking with our premium wood-fired grill setup and expertly marinated cuts.</p>
+              <a href="/#contact" class="text-primary" style="font-weight: 600; font-size: 0.9rem;">Inquire Now <i class="ph ph-caret-right"></i></a>
+            </div>
+          </div>
+
+          <div class="service-card" style="border: none; box-shadow: none; background: transparent;">
+            <div style="position: relative; border-radius: var(--border-radius-lg); overflow: hidden; height: 350px;">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Office Catering" style="width:100%; height:100%; object-fit:cover;" />
+              <div style="position: absolute; top: 1rem; right: 1rem; background: white; color: var(--color-primary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="ph ph-briefcase"></i></div>
+            </div>
+            <div style="padding: 1.5rem 0;">
+              <h4 style="margin-bottom: 0.5rem;">Office Catering</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 1rem;">Boost team morale with curated lunch buffets, board room spreads, and productive coffee break setups.</p>
+              <a href="/#contact" class="text-primary" style="font-weight: 600; font-size: 0.9rem;">Inquire Now <i class="ph ph-caret-right"></i></a>
+            </div>
+          </div>
+
+          <div class="service-card" style="border: none; box-shadow: none; background: transparent;">
+            <div style="position: relative; border-radius: var(--border-radius-lg); overflow: hidden; height: 350px;">
+              <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?auto=format&fit=crop&w=800&q=80" alt="Community" style="width:100%; height:100%; object-fit:cover;" />
+              <div style="position: absolute; top: 1rem; right: 1rem; background: white; color: var(--color-primary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="ph ph-users"></i></div>
+            </div>
+            <div style="padding: 1.5rem 0;">
+              <h4 style="margin-bottom: 0.5rem;">Community Cookouts</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 1rem;">Large scale block parties, church gatherings, and neighborhood potlucks handled with vibrant efficiency.</p>
+              <a href="/#contact" class="text-primary" style="font-weight: 600; font-size: 0.9rem;">Inquire Now <i class="ph ph-caret-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Holiday & Seasonal -->
+        <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+          <div>
+            <div style="display: inline-block; padding: 0.2rem 0.75rem; background-color: #ede9fe; color: #6d28d9; border-radius: var(--border-radius-full); font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;">Holiday Specials</div>
+            <h3>Holiday &amp; Seasonal Specials</h3>
+            <p>Make your special days truly unforgettable with our limited-time themed menus.</p>
+          </div>
+          <a href="#" class="btn btn-outline" style="border-color: #6d28d9; color: #6d28d9; padding: 0.5rem 1rem;">
+            <i class="ph ph-calendar"></i> View Full Calendar
+          </a>
+        </div>
+
+        <div class="seasonal-grid">
+          <div class="seasonal-card">
+            <div class="seasonal-icon"><i class="ph ph-heart"></i></div>
+            <h4 style="margin-bottom: 0.5rem;">Valentine's Romance</h4>
+            <p style="font-size: 0.8rem; margin-bottom: 1rem; flex-grow: 1;">Treat your loved one to an opulent 5-course curated dinner featuring aphrodisiac flavors and fine wine pairings.</p>
+            <a href="/#booking" class="btn btn-outline" style="width: 100%; padding: 0.5rem; font-size: 0.875rem;">Reserve Your Date</a>
+          </div>
+          <div class="seasonal-card">
+            <div class="seasonal-icon"><i class="ph ph-tree-evergreen"></i></div>
+            <h4 style="margin-bottom: 0.5rem;">Christmas Feast</h4>
+            <p style="font-size: 0.8rem; margin-bottom: 1rem; flex-grow: 1;">A traditional festive spread complete with roasted turkey, stuffing, and a decadent array of holiday sweets.</p>
+            <a href="/#booking" class="btn btn-outline" style="width: 100%; padding: 0.5rem; font-size: 0.875rem;">Reserve Your Date</a>
+          </div>
+          <div class="seasonal-card">
+            <div class="seasonal-icon"><i class="ph ph-egg"></i></div>
+            <h4 style="margin-bottom: 0.5rem;">Easter Brunch</h4>
+            <p style="font-size: 0.8rem; margin-bottom: 1rem; flex-grow: 1;">A light, refreshing, and colorful brunch spread perfect for family gatherings. Hot cross buns and fresh mimosas.</p>
+            <a href="/#booking" class="btn btn-outline" style="width: 100%; padding: 0.5rem; font-size: 0.875rem;">Reserve Your Date</a>
+          </div>
+          <div class="seasonal-card">
+            <div class="seasonal-icon"><i class="ph ph-champagne"></i></div>
+            <h4 style="margin-bottom: 0.5rem;">New Year Soiree</h4>
+            <p style="font-size: 0.8rem; margin-bottom: 1rem; flex-grow: 1;">Ring in the new year with an extravagant appetizer layout and midnight champagne toasts for all your guests.</p>
+            <a href="/#booking" class="btn btn-outline" style="width: 100%; padding: 0.5rem; font-size: 0.875rem;">Reserve Your Date</a>
+          </div>
+        </div>
+
+        <!-- CTA Bar -->
+        <div class="cta-bar">
+          <div>
+            <h2 style="margin-bottom: 0.5rem;">Ready to Experience Solo's Kitchen?</h2>
+            <p style="margin: 0; opacity: 0.9;">Tell us about your upcoming event or meal prep needs.</p>
+          </div>
+          <div class="flex gap-4">
+            <a href="/#booking" class="btn" style="background-color: white; color: var(--color-primary);">Get a Free Quote</a>
+            <a href="/#contact" class="btn btn-outline" style="border-color: white; color: white;">Contact via WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 1rem;">
+              <div class="logo-icon"><i class="ph ph-chef-hat"></i></div>
+              <span>Spice and Dine by Solo</span>
+            </a>
+            <p style="font-size: 0.9rem;">Premium private chef and catering services in Nairobi. We bring the restaurant experience to your home or event.</p>
+            <div class="flex gap-2" style="margin-top: 1rem;">
+              <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+              <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+              <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+            </div>
+          </div>
+          
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+              <a href="/" class="footer-link">Home</a>
+              <a href="/about.html" class="footer-link">About</a>
+              <a href="/services.html" class="footer-link">Services</a>
+              <a href="/gallery.html" class="footer-link">Gallery</a>
+              <a href="/#testimonials" class="footer-link">Testimonials</a>
+              <a href="/#contact" class="footer-link">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Our Services</h4>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Event Catering</a>
+              <a href="#" class="footer-link">Private Chef Experience</a>
+              <a href="#" class="footer-link">Weekly Meal Prep</a>
+              <a href="#" class="footer-link">BBQ & Grills</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-links">
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-map-pin"></i> Nairobi, Kenya</span>
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-phone"></i> +254 700 000 000</span>
+              <span class="flex items-center gap-2 footer-link" style="font-size: 0.9rem;"><i class="ph ph-envelope"></i> hello@spiceanddine.com</span>
+              <a href="#" class="btn btn-outline" style="margin-top: 0.5rem; width: 100%; justify-content: center; padding: 0.5rem;">
+                <i class="ph ph-whatsapp-logo"></i> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          &copy; 2026 Spice and Dine by Solo. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
